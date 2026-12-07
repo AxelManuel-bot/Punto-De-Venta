@@ -1,0 +1,42 @@
+﻿using Microsoft.EntityFrameworkCore;
+using PuntoVenta.Domain.Interfaces;
+using PuntoVenta.Infrastructure.Data;
+
+namespace PuntoVenta.Infrastructure.Repositories;
+
+public class Repository<T> : IRepository<T> where T : class
+{
+    protected readonly AppDbContext _context;
+    protected readonly DbSet<T> _dbSet;
+
+    public Repository(AppDbContext context)
+    {
+        _context = context;
+        _dbSet = context.Set<T>();
+    }
+
+    public async Task<T?> ObtenerPorIdAsync(int id)
+    {
+        return await _dbSet.FindAsync(id);
+    }
+
+    public async Task<List<T>> ObtenerTodosAsync()
+    {
+        return await _dbSet.AsNoTracking().ToListAsync();
+    }
+
+    public async Task AgregarAsync(T entidad)
+    {
+        await _dbSet.AddAsync(entidad);
+    }
+
+    public void Actualizar(T entidad)
+    {
+        _dbSet.Update(entidad);
+    }
+
+    public void Eliminar(T entidad)
+    {
+        _dbSet.Remove(entidad);
+    }
+}
