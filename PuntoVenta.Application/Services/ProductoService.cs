@@ -37,6 +37,7 @@ namespace PuntoVenta.Application.Services
 
         public async Task CrearAsync(ProductosViewModel vm)
         {
+            await ValidarNombreUnicoAsync(vm.Nombre, vm.Id);
             await ValidarCategoriaAsync(vm.CategoriaId);
             await _producto.AgregarAsync(new Producto
 
@@ -54,15 +55,25 @@ namespace PuntoVenta.Application.Services
 
         }
 
+        private async Task ValidarNombreUnicoAsync(string nombre, int idActual)
+        {
+            var nombreLimpio = nombre.Trim();
+            var coincidencias = await _producto.BuscarPorNombreAsync(nombreLimpio);
+            if (coincidencias.Any(p => p.Id != idActual &&
+                string.Equals(p.Nombre, nombreLimpio, StringComparison.OrdinalIgnoreCase)))
+                throw new NegocioException($"Ya existe un producto llamado \"{nombreLimpio}\".");
+        }
         private async Task ValidarCategoriaAsync(int categoriaId)
         {
-            throw new NotImplementedException();
+            if (await _categoria.ObtenerPorIdAsync(categoriaId) is null)
+                throw new NegocioException("La categoría seleccionada no existe.");
         }
 
         public async Task EditarAsync(ProductosViewModel vm)
         {
             var p = await _producto.ObtenerPorIdAsync(vm.Id)
                 ?? throw new NegocioException("El producto no existe.");
+            await ValidarNombreUnicoAsync(vm.Nombre, vm.Id);
             await ValidarCategoriaAsync(vm.CategoriaId);
 
             p.Nombre = vm.Nombre.Trim();

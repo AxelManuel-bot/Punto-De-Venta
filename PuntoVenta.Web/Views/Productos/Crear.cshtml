@@ -1,0 +1,17 @@
+﻿@model PuntoVenta.Application.ViewModels.ProductosViewModel
+@{
+    ViewData["Title"] = "Nuevo producto";
+}
+
+<h2>Nuevo producto</h2>
+
+<form asp-action="Crear" method="post">
+    <partial name="_Form" />
+
+    <button type="submit" class="btn btn-success">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
