@@ -86,6 +86,6 @@ Al aplicar la migración se cargan automáticamente:
 ## Integrantes
 
 - Axel Novas (Módulo 1: arquitectura e infraestructura)
+- Pedro Isaias Payano Mieses (Modulo 2: Categorías y Productos (rama feature/catalogos))
 - Aimee Michel Mejia De Jesus
 - Branley Alberto Santana De Peña
-- Pedro Isaias Payano Mieses

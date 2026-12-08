@@ -227,6 +227,9 @@ namespace PuntoVenta.Infrastructure.Migrations
                     b.Property<int>("Stock")
                         .HasColumnType("int");
 
+                    b.Property<int>("StockMinimo")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
                     b.HasIndex("CategoriaId");
@@ -240,7 +243,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 1,
                             Nombre = "Martillo de acero 16 oz",
                             Precio = 350.00m,
-                            Stock = 40
+                            Stock = 40,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -248,7 +252,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 1,
                             Nombre = "Destornillador plano",
                             Precio = 120.00m,
-                            Stock = 60
+                            Stock = 60,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -256,7 +261,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 1,
                             Nombre = "Alicate universal 8 pulgadas",
                             Precio = 280.00m,
-                            Stock = 35
+                            Stock = 35,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -264,7 +270,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 2,
                             Nombre = "Taladro percutor 1/2 pulgada",
                             Precio = 3850.00m,
-                            Stock = 12
+                            Stock = 12,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -272,7 +279,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 2,
                             Nombre = "Pulidora angular 4 1/2 pulgadas",
                             Precio = 2950.00m,
-                            Stock = 4
+                            Stock = 4,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -280,7 +288,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 2,
                             Nombre = "Disco de corte para metal",
                             Precio = 85.00m,
-                            Stock = 150
+                            Stock = 150,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -288,7 +297,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 3,
                             Nombre = "Tubo PVC 1/2 pulgada x 10 pies",
                             Precio = 195.00m,
-                            Stock = 80
+                            Stock = 80,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -296,7 +306,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 3,
                             Nombre = "Llave de chorro 1/2 pulgada",
                             Precio = 240.00m,
-                            Stock = 45
+                            Stock = 45,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -304,7 +315,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 3,
                             Nombre = "Cinta teflón",
                             Precio = 25.00m,
-                            Stock = 200
+                            Stock = 200,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -312,7 +324,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 4,
                             Nombre = "Cable eléctrico #12 (metro)",
                             Precio = 38.00m,
-                            Stock = 500
+                            Stock = 500,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -320,7 +333,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 4,
                             Nombre = "Interruptor sencillo",
                             Precio = 65.00m,
-                            Stock = 90
+                            Stock = 90,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -328,7 +342,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 4,
                             Nombre = "Bombillo LED 9W",
                             Precio = 75.00m,
-                            Stock = 120
+                            Stock = 120,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -336,7 +351,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 5,
                             Nombre = "Pintura blanca (galón)",
                             Precio = 1450.00m,
-                            Stock = 25
+                            Stock = 25,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -344,7 +360,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 5,
                             Nombre = "Brocha de 3 pulgadas",
                             Precio = 130.00m,
-                            Stock = 70
+                            Stock = 70,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -352,7 +369,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 5,
                             Nombre = "Rodillo para pintura",
                             Precio = 160.00m,
-                            Stock = 50
+                            Stock = 50,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -360,7 +378,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 6,
                             Nombre = "Tornillos para gypsum (caja de 100)",
                             Precio = 150.00m,
-                            Stock = 100
+                            Stock = 100,
+                            StockMinimo = 0
                         },
                         new
                         {
@@ -368,7 +387,8 @@ namespace PuntoVenta.Infrastructure.Migrations
                             CategoriaId = 6,
                             Nombre = "Clavos de 2 pulgadas (libra)",
                             Precio = 55.00m,
-                            Stock = 150
+                            Stock = 150,
+                            StockMinimo = 0
                         });
                 });
 

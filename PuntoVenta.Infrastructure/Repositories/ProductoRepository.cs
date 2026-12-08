@@ -45,4 +45,29 @@ public class ProductoRepository : Repository<Producto>, IProductoRepository
     {
         return await _context.DetallesVenta.AnyAsync(d => d.ProductoId == productoId);
     }
+
+    public async Task<List<Producto>> BuscarPorNombreAsync(string? busqueda)
+    {
+        var consulta = _context.Productos
+            .AsNoTracking()
+            .Include(p => p.Categoria)
+            .AsQueryable();
+
+        if (!string.IsNullOrWhiteSpace(busqueda))
+        {
+            var texto = busqueda.Trim();
+            consulta = consulta.Where(p => p.Nombre.Contains(texto));
+        }
+
+        return await consulta
+            .OrderBy(p => p.Nombre)
+            .ToListAsync();
+    }
+
+    public async Task<Producto?> ObtenerIdAsync(int id)
+    {
+        return await _context.Productos
+            .Include(p => p.Categoria)
+            .FirstOrDefaultAsync(p => p.Id == id);
+    }
 }

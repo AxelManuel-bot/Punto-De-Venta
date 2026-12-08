@@ -1,0 +1,18 @@
+﻿@model PuntoVenta.Application.ViewModels.ProductosViewModel
+@{
+    ViewData["Title"] = "Editar producto";
+}
+
+<h2>Editar producto</h2>
+
+<form asp-action="Editar" asp-route-id="@Model.Id" method="post">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_Form" />
+
+    <button type="submit" class="btn btn-success">Guardar cambios</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

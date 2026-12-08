@@ -1,0 +1,18 @@
+﻿@model CategoriasViewModel
+@{
+    ViewData["Title"] = "Detalles de categoría";
+}
+
+<h2>Detalles de categoría</h2>
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nombre) </dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Descripcion) </dt>
+    <dd class="col-sm-9">@Model.Descripcion</dd>
+
+
+    </dl>
+
+    <a asp-action="Editar" asp-route-id="@Model.Id" class="btn btn-primary">Editar </a>
+    <a asp-action="Index" class="btn btn-secondary">Volver</a>
