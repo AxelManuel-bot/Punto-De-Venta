@@ -1,0 +1,42 @@
+@model VentaDetalleViewModel
+@{
+    ViewData["Title"] = $"Venta {Model.Resumen.Id}";
+}
+
+<partial name="_Mensajes" />
+
+<h2>Venta @Model.Resumen.Id</h2>
+<dl class="row">
+    <dt class="col-sm-3">Fecha</dt>
+    <dd class="col-sm-9">@Model.Resumen.Fecha.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Cliente</dt>
+    <dd class="col-sm-9">@Model.Resumen.Cliente</dd>
+</dl>
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th scope="col">Producto</th>
+                <th scope="col" class="text-end">Cantidad</th>
+                <th scope="col" class="text-end">Precio unitario</th>
+                <th scope="col" class="text-end">Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var linea in Model.Lineas)
+            {
+                <tr>
+                    <td>@linea.Producto</td>
+                    <td class="text-end">@linea.Cantidad</td>
+                    <td class="text-end">@linea.PrecioUnitario.ToString("C2")</td>
+                    <td class="text-end">@linea.Subtotal.ToString("C2")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<p class="text-end fw-bold fs-5">Total @Model.Resumen.Total.ToString("C2")</p>
+
+<a asp-action="Index" class="btn btn-secondary">Volver a ventas</a>

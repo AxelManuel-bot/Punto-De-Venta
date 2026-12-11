@@ -14,6 +14,7 @@ public static class ApplicationServiceExtensions
     {
         services.AddScoped<ICategoriaService, CategoriaService>();
         services.AddScoped<IProductoService, ProductoService>();
+        services.AddScoped<IVentaService, VentaService>();
 
 
 
