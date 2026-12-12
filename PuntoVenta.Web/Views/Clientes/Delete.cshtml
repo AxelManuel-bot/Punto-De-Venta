@@ -1,0 +1,13 @@
+﻿@model ClienteViewModel
+@{
+    ViewData["Title"] = "Eliminar cliente";
+}
+<h2>Eliminar cliente</h2>
+<div class="alert alert-warning">
+    ¿Seguro que desea eliminar al cliente <strong>@Model.Nombre</strong>?
+</div>
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Sí, eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

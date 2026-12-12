@@ -1,0 +1,19 @@
+﻿@model ClienteViewModel
+@{
+    ViewData["Title"] = "Detalle de cliente";
+}
+<h2>Detalle de cliente</h2>
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Nombre)</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Documento)</dt>
+    <dd class="col-sm-9">@Model.Documento</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Telefono)</dt>
+    <dd class="col-sm-9">@Model.Telefono</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Email)</dt>
+    <dd class="col-sm-9">@Model.Email</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(m => m.Direccion)</dt>
+    <dd class="col-sm-9">@Model.Direccion</dd>
+</dl>
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

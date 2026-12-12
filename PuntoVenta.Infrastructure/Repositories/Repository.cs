@@ -20,7 +20,7 @@ public class Repository<T> : IRepository<T> where T : class
         return await _dbSet.FindAsync(id);
     }
 
-    public async Task<List<T>> ObtenerTodosAsync()
+    public async Task<List<T>> ListarAsync()
     {
         return await _dbSet.AsNoTracking().ToListAsync();
     }

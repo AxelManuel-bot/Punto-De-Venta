@@ -90,12 +90,15 @@ namespace PuntoVenta.Infrastructure.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
 
-                    b.Property<string>("CedulaRnc")
+                    b.Property<string>("Direccion")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Documento")
                         .IsRequired()
                         .HasMaxLength(20)
                         .HasColumnType("nvarchar(20)");
 
-                    b.Property<string>("Correo")
+                    b.Property<string>("Email")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
@@ -116,22 +119,22 @@ namespace PuntoVenta.Infrastructure.Migrations
                         new
                         {
                             Id = 1,
-                            CedulaRnc = "00000000000",
+                            Documento = "00000000000",
                             Nombre = "Consumidor final"
                         },
                         new
                         {
                             Id = 2,
-                            CedulaRnc = "00112345678",
-                            Correo = "juan.perez@example.com",
+                            Documento = "00112345678",
+                            Email = "juan.perez@example.com",
                             Nombre = "Juan Pérez",
                             Telefono = "809-555-0101"
                         },
                         new
                         {
                             Id = 3,
-                            CedulaRnc = "101234567",
-                            Correo = "compras@lospinos.example.com",
+                            Documento = "101234567",
+                            Email = "compras@lospinos.example.com",
                             Nombre = "Constructora Los Pinos SRL",
                             Telefono = "809-555-0102"
                         });

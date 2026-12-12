@@ -3,6 +3,8 @@ using PuntoVenta.Domain.Entities;
 using PuntoVenta.Domain.Interfaces;
 using PuntoVenta.Infrastructure.Data;
 
+
+
 namespace PuntoVenta.Infrastructure.Repositories;
 
 public class ProductoRepository : Repository<Producto>, IProductoRepository

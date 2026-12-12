@@ -15,20 +15,20 @@ public class ClienteConfiguration : IEntityTypeConfiguration<Cliente>
             .IsRequired()
             .HasMaxLength(150);
 
-        builder.Property(c => c.CedulaRnc)
+        builder.Property(c => c.Documento)
             .IsRequired()
             .HasMaxLength(20);
 
         builder.Property(c => c.Telefono)
             .HasMaxLength(20);
 
-        builder.Property(c => c.Correo)
+        builder.Property(c => c.Email)
             .HasMaxLength(100);
 
         builder.HasData(
-            new Cliente { Id = 1, Nombre = "Consumidor final", CedulaRnc = "00000000000" },
-            new Cliente { Id = 2, Nombre = "Juan Pérez", CedulaRnc = "00112345678", Telefono = "809-555-0101", Correo = "juan.perez@example.com" },
-            new Cliente { Id = 3, Nombre = "Constructora Los Pinos SRL", CedulaRnc = "101234567", Telefono = "809-555-0102", Correo = "compras@lospinos.example.com" }
+            new Cliente { Id = 1, Nombre = "Consumidor final", Documento = "00000000000" },
+            new Cliente { Id = 2, Nombre = "Juan Pérez", Documento = "00112345678", Telefono = "809-555-0101", Email = "juan.perez@example.com" },
+            new Cliente { Id = 3, Nombre = "Constructora Los Pinos SRL", Documento = "101234567", Telefono = "809-555-0102", Email = "compras@lospinos.example.com" }
         );
     }
 }

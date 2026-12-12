@@ -49,11 +49,11 @@ internal class VentaService : IVentaService
 
     public async Task CargarOpcionesAsync(NuevaVentaViewModel vm)
     {
-        vm.Clientes = (await _clientes.ObtenerTodosAsync())
+        vm.Clientes = (await _clientes.ListarAsync())
             .OrderBy(c => c.Nombre)
             .Select(c => new ClienteOpcionViewModel(c.Id, c.Nombre))
             .ToList();
-        vm.Productos = (await _productos.ObtenerTodosAsync())
+        vm.Productos = (await _productos.ListarAsync())
             .OrderBy(p => p.Nombre)
             .Select(p => new ProductoOpcionViewModel(p.Id, p.Nombre, p.Precio, p.Stock))
             .ToList();

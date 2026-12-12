@@ -27,5 +27,73 @@ body {
 }
 
 .form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
-  text-align: start;
+    text-align: start;
+
+    .factura {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 24px;
+        border: 1px solid #ccc;
+        background: #fff;
+    }
+
+        .factura .anulada {
+            color: #b00020;
+            border: 3px solid #b00020;
+            display: inline-block;
+            padding: 2px 12px;
+            font-weight: bold;
+            transform: rotate(-6deg);
+        }
+
+    @media print {
+        .no-imprimir, header, footer {
+            display: none !important;
+        }
+        /* menú, botones, pie */
+        body {
+            margin: 0;
+            background: #fff;
+        }
+
+        .factura {
+            border: none;
+            padding: 0;
+            max-width: 100%;
+        }
+
+        .factura {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 24px;
+            border: 1px solid #ccc;
+            background: #fff;
+        }
+
+            .factura .anulada {
+                color: #b00020;
+                border: 3px solid #b00020;
+                display: inline-block;
+                padding: 2px 12px;
+                font-weight: bold;
+                transform: rotate(-6deg);
+            }
+
+        @media print {
+            .no-imprimir, header, footer {
+                display: none !important;
+            }
+            /* menú, botones, pie */
+            body {
+                margin: 0;
+                background: #fff;
+            }
+
+            .factura {
+                border: none;
+                padding: 0;
+                max-width: 100%;
+            }
+        }
+    }
 }
