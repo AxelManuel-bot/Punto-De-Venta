@@ -22,6 +22,7 @@
     </div>
 </form>
 
+<div id="resultado-productos">
 @if (Model == null || !Model.Any())
 {
     <p class="text-muted">No hay productos disponibles.</p>
@@ -58,3 +59,55 @@ else
         </tbody>
     </table>
 }
+
+</div>
+
+<script>
+(function () {
+    var input = document.querySelector('input[name="busqueda"]');
+    var form = input ? input.closest('form') : null;
+    var cont = document.getElementById('resultado-productos');
+    if (!input || !form || !cont) return;
+
+    var temporizador = null;
+    var peticion = 0;
+    input.setAttribute('autocomplete', 'off');
+
+    function buscar() {
+        var url = form.getAttribute('action') + '?busqueda=' + encodeURIComponent(input.value.trim());
+        var actual = ++peticion;
+        fetch(url)
+            .then(function (r) { return r.text(); })
+            .then(function (html) {
+                if (actual !== peticion) return;
+                var doc = new DOMParser().parseFromString(html, 'text/html');
+                var nuevo = doc.getElementById('resultado-productos');
+                if (nuevo) {
+                    cont.innerHTML = nuevo.innerHTML;
+                    history.replaceState(null, '', url);
+                }
+            });
+    }
+
+    input.addEventListener('input', function () {
+        clearTimeout(temporizador);
+        temporizador = setTimeout(buscar, 250);
+    });
+
+    form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        clearTimeout(temporizador);
+        buscar();
+    });
+
+    var limpiar = form.querySelector('a');
+    if (limpiar) {
+        limpiar.addEventListener('click', function (e) {
+            e.preventDefault();
+            input.value = '';
+            buscar();
+            input.focus();
+        });
+    }
+})();
+</script>
