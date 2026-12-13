@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using PuntoVenta.Application.Exceptions;
 using PuntoVenta.Application.Interfaces;
 namespace PuntoVenta.Web.Controllers;
 
@@ -20,5 +21,22 @@ public class FacturasController : Controller
         ViewBag.NegocioTelefono = _config["Negocio:Telefono"];
         ViewBag.NegocioRnc = _config["Negocio:Rnc"];
         return View(vm);
+    }
+
+    [HttpPost]
+    [ValidateAntiForgeryToken]
+    public async Task<IActionResult> Anular(int ventaId)
+    {
+        try
+        {
+            await _facturas.AnularAsync(ventaId);
+            TempData["Exito"] = "La factura fue anulada y el stock se devolvió al inventario.";
+        }
+        catch (NegocioException ex)
+        {
+            TempData["Error"] = ex.Message;
+        }
+
+        return RedirectToAction(nameof(Ver), new { ventaId });
     }
 }

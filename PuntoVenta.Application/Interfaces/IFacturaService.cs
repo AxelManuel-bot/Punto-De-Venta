@@ -8,4 +8,6 @@ public interface IFacturaService
     /// quien llama (VentaService) hace un único GuardarCambiosAsync().
     Task<Factura> CrearFacturaParaVentaAsync(Venta venta);
     Task<FacturaViewModel?> ObtenerPorVentaAsync(int ventaId);
+    /// <summary>Anula la factura de la venta y devuelve el stock de sus productos.</summary>
+    Task AnularAsync(int ventaId);
 }

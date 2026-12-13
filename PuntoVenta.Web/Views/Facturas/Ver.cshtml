@@ -38,9 +38,19 @@
 </style>
 
 <div class="fx-inv-wrap">
+    <partial name="_Mensajes" />
     <div class="fx-inv-actions">
         <a asp-controller="Ventas" asp-action="Detalles" asp-route-id="@Model.VentaId" class="btn btn-outline-secondary">Volver a la venta</a>
-        <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir factura</button>
+        <div class="d-flex gap-2">
+            @if (!Model.Anulada)
+            {
+                <form asp-action="Anular" method="post" onsubmit="return confirm('¿Anular esta factura? Se devolverá el stock de los productos.');">
+                    <input type="hidden" name="ventaId" value="@Model.VentaId" />
+                    <button type="submit" class="btn btn-outline-danger">Anular factura</button>
+                </form>
+            }
+            <button type="button" class="btn btn-primary" onclick="window.print()">Imprimir factura</button>
+        </div>
     </div>
 
     <div class="fx-inv">

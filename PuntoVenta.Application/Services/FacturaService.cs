@@ -1,4 +1,5 @@
 ﻿
+using PuntoVenta.Application.Exceptions;
 using PuntoVenta.Application.Interfaces;
 using PuntoVenta.Application.ViewModels;
 using PuntoVenta.Domain.Entities;
@@ -9,10 +10,12 @@ namespace PuntoVenta.Application.Services;
 public class FacturaService : IFacturaService
 {
     private readonly IFacturaRepository _facturas;
+    private readonly IUnitOfWork _unidadDeTrabajo;
 
-    public FacturaService(IFacturaRepository facturas)
+    public FacturaService(IFacturaRepository facturas, IUnitOfWork unidadDeTrabajo)
     {
         _facturas = facturas;
+        _unidadDeTrabajo = unidadDeTrabajo;
     }
 
     public async Task<Factura> CrearFacturaParaVentaAsync(Venta venta)
@@ -33,6 +36,25 @@ public class FacturaService : IFacturaService
         await _facturas.AgregarAsync(factura);
 
         return factura;
+    }
+
+    public async Task AnularAsync(int ventaId)
+    {
+        await _unidadDeTrabajo.EjecutarEnTransaccionSerializableAsync(async () =>
+        {
+            var factura = await _facturas.ObtenerPorVentaIdAsync(ventaId)
+                ?? throw new NegocioException("La factura no existe.");
+
+            if (factura.Anulada)
+                throw new NegocioException("La factura ya está anulada.");
+
+            foreach (var detalle in factura.Venta.Detalles)
+                detalle.Producto.Stock += detalle.Cantidad;
+
+            factura.Anulada = true;
+            await _unidadDeTrabajo.GuardarCambiosAsync();
+            return ventaId;
+        });
     }
 
     public async Task<FacturaViewModel?> ObtenerPorVentaAsync(int ventaId)
