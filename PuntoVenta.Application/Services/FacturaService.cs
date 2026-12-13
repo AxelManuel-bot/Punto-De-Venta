@@ -52,6 +52,8 @@ public class FacturaService : IFacturaService
                 detalle.Producto.Stock += detalle.Cantidad;
 
             factura.Anulada = true;
+            factura.Venta.Anulada = true;
+            factura.Venta.FechaAnulacion = DateTime.Now;
             await _unidadDeTrabajo.GuardarCambiosAsync();
             return ventaId;
         });
