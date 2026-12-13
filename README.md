@@ -71,6 +71,7 @@ dotnet run --project PuntoVenta.Web
 - **Ventas:** nueva venta con varios productos, validación de stock, total calculado y descuento automático del inventario dentro de una transacción.
 - **Facturas:** se generan solas al confirmar la venta, con número correlativo (`FAC-000001`) y una vista profesional lista para imprimir con los datos del negocio.
 - **Anulación (parte opcional):** al anular una factura se marcan como anuladas la factura y la venta, con su fecha, y el stock vuelve al inventario.
+- **Reportes (parte opcional):** ventas por rango de fechas (con total vendido), productos con poco stock y los 10 productos más vendidos. Las ventas anuladas no se cuentan. Se accede desde el menú "Reportes".
 
 Los datos del negocio que salen en la factura se configuran en `PuntoVenta.Web/appsettings.json`, sección `Negocio`.
 ## Datos iniciales (seed)
