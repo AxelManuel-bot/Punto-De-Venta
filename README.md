@@ -63,6 +63,16 @@ dotnet run --project PuntoVenta.Web
 
 5. Abrir en el navegador la dirección que muestra la consola (por ejemplo `http://localhost:5119`).
 
+## Funcionalidades
+
+- **Categorías:** crear, listar, editar, ver detalle y eliminar.
+- **Productos:** CRUD con búsqueda por nombre, categoría, precio, stock y stock mínimo. El nombre no se puede repetir y no se elimina un producto que aparece en ventas.
+- **Clientes:** CRUD con todos los campos obligatorios (nombre, cédula o RNC, teléfono, correo y dirección). No se elimina un cliente que tiene ventas.
+- **Ventas:** nueva venta con varios productos, validación de stock, total calculado y descuento automático del inventario dentro de una transacción.
+- **Facturas:** se generan solas al confirmar la venta, con número correlativo (`FAC-000001`) y una vista profesional lista para imprimir con los datos del negocio.
+- **Anulación (parte opcional):** al anular una factura se marcan como anuladas la factura y la venta, con su fecha, y el stock vuelve al inventario.
+
+Los datos del negocio que salen en la factura se configuran en `PuntoVenta.Web/appsettings.json`, sección `Negocio`.
 ## Datos iniciales (seed)
 
 Al aplicar la migración se cargan automáticamente:
@@ -85,7 +95,9 @@ Al aplicar la migración se cargan automáticamente:
 
 ## Integrantes
 
-- Axel Novas (Módulo 1: arquitectura e infraestructura)
-- Pedro Isaias Payano Mieses (Modulo 2: Categorías y Productos (rama feature/catalogos))
-- Aimee Michel Mejia De Jesus
-- Branley Alberto Santana De Peña
+| Integrante | Responsabilidad |
+|---|---|
+| Axel Novas | Módulo 1: arquitectura e infraestructura (Onion, EF Core, migraciones, repositorios, UnitOfWork, DI). Integración de la factura con las ventas, anulación de facturas y diseño visual |
+| Pedro Isaias Payano Mieses | Módulo 2: Categorías y Productos |
+| Aimee Michel Mejia De Jesus | Clientes y Factura (CRUD de clientes, número correlativo e impresión) |
+| Branley Alberto Santana De Peña | Módulo 3: Ventas |
