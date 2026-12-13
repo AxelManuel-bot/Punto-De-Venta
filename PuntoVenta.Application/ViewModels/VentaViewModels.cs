@@ -1,4 +1,4 @@
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace PuntoVenta.Application.ViewModels;
 
@@ -26,6 +26,6 @@ public class LineaVentaViewModel
 
 public record ClienteOpcionViewModel(int Id, string Nombre);
 public record ProductoOpcionViewModel(int Id, string Nombre, decimal Precio, int Stock);
-public record VentaResumenViewModel(int Id, DateTime Fecha, string Cliente, decimal Total);
+public record VentaResumenViewModel(int Id, DateTime Fecha, string Cliente, decimal Total, string? FacturaNumero = null, bool FacturaAnulada = false);
 public record VentaDetalleViewModel(VentaResumenViewModel Resumen, IReadOnlyList<DetalleVentaViewModel> Lineas);
 public record DetalleVentaViewModel(string Producto, int Cantidad, decimal PrecioUnitario, decimal Subtotal);

@@ -133,5 +133,5 @@ internal class VentaService : IVentaService
     }
 
     private static VentaResumenViewModel AResumen(Venta venta) =>
-        new(venta.Id, venta.Fecha, venta.Cliente.Nombre, venta.Total);
+        new(venta.Id, venta.Fecha, venta.Cliente.Nombre, venta.Total, venta.Factura?.Numero, venta.Factura?.Anulada ?? false);
 }

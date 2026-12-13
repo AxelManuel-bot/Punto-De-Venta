@@ -1,4 +1,4 @@
-@model IReadOnlyList<VentaResumenViewModel>
+﻿@model IReadOnlyList<VentaResumenViewModel>
 @{
     ViewData["Title"] = "Ventas";
 }
@@ -23,6 +23,7 @@ else
                     <th scope="col">Venta</th>
                     <th scope="col">Fecha</th>
                     <th scope="col">Cliente</th>
+                    <th scope="col">Factura</th>
                     <th scope="col" class="text-end">Total</th>
                     <th scope="col" class="text-end">Acciones</th>
                 </tr>
@@ -34,9 +35,26 @@ else
                         <td>@venta.Id</td>
                         <td>@venta.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
                         <td>@venta.Cliente</td>
+                        <td>
+                            @if (venta.FacturaNumero is null)
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                            else
+                            {
+                                <span class="fw-semibold">@venta.FacturaNumero</span>
+                                <span class="badge ms-1 @(venta.FacturaAnulada ? "text-bg-danger" : "text-bg-success")">@(venta.FacturaAnulada ? "Anulada" : "Emitida")</span>
+                            }
+                        </td>
                         <td class="text-end">@venta.Total.ToString("C2")</td>
                         <td class="text-end">
+                            <div class="d-flex justify-content-end gap-2">
+                            @if (venta.FacturaNumero is not null)
+                            {
+                                <a asp-controller="Facturas" asp-action="Ver" asp-route-ventaId="@venta.Id" class="btn btn-sm btn-outline-primary">Factura</a>
+                            }
                             <a asp-action="Detalles" asp-route-id="@venta.Id" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                        </div>
                         </td>
                     </tr>
                 }

@@ -119,3 +119,43 @@ main > h1::after, main > h2::after {
     body { background: #fff; }
     .table { box-shadow: none; }
 }
+
+/* ===== Capa 2: acabado profesional ===== */
+main > .d-flex > h1, main > .d-flex > h2 { font-weight: 700; color: var(--fx-dark); letter-spacing: -.2px; margin-bottom: 0; }
+main > .d-flex > h1::after, main > .d-flex > h2::after {
+    content: "";
+    display: block;
+    width: 56px;
+    height: 4px;
+    border-radius: 4px;
+    background: var(--fx-accent);
+    margin-top: .5rem;
+}
+main > .d-flex { margin-bottom: 1.5rem !important; }
+
+.table-striped > tbody > tr:nth-of-type(odd) > * { --bs-table-bg-type: #f8f9fb; }
+
+.btn-secondary {
+    --bs-btn-bg: #374151;
+    --bs-btn-border-color: #374151;
+    --bs-btn-hover-bg: #1f2937;
+    --bs-btn-hover-border-color: #1f2937;
+    --bs-btn-active-bg: #111827;
+    --bs-btn-active-border-color: #111827;
+}
+.btn-outline-secondary {
+    --bs-btn-color: #4b5563;
+    --bs-btn-border-color: #cbd0d8;
+    --bs-btn-hover-bg: #14171c;
+    --bs-btn-hover-border-color: #14171c;
+    --bs-btn-active-bg: #14171c;
+    --bs-btn-active-border-color: #14171c;
+}
+.btn-outline-danger { --bs-btn-hover-bg: #dc3545; }
+
+dl.row dt { color: var(--fx-muted); font-weight: 600; font-size: .78rem; text-transform: uppercase; letter-spacing: .07em; padding-top: .35rem; }
+dl.row dd { font-weight: 600; }
+
+@keyframes fx-fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+main { animation: fx-fade .35s ease both; }
+@media (prefers-reduced-motion: reduce) { main { animation: none; } }
