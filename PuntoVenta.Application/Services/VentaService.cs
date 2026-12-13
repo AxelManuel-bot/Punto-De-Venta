@@ -1,4 +1,4 @@
-using PuntoVenta.Application.Exceptions;
+﻿using PuntoVenta.Application.Exceptions;
 using PuntoVenta.Application.Interfaces;
 using PuntoVenta.Application.ViewModels;
 using PuntoVenta.Domain.Entities;
@@ -12,14 +12,16 @@ internal class VentaService : IVentaService
     private readonly IClienteRepository _clientes;
     private readonly IProductoRepository _productos;
     private readonly IUnitOfWork _unidadDeTrabajo;
+    private readonly IFacturaService _facturas;
 
     public VentaService(IVentaRepository ventas, IClienteRepository clientes,
-        IProductoRepository productos, IUnitOfWork unidadDeTrabajo)
+        IProductoRepository productos, IUnitOfWork unidadDeTrabajo, IFacturaService facturas)
     {
         _ventas = ventas;
         _clientes = clientes;
         _productos = productos;
         _unidadDeTrabajo = unidadDeTrabajo;
+        _facturas = facturas;
     }
 
     private const decimal ImporteMaximo = 9_999_999_999_999_999.99m;
@@ -123,6 +125,7 @@ internal class VentaService : IVentaService
                 producto.Stock -= (int)cantidades[producto.Id];
             }
 
+            await _facturas.CrearFacturaParaVentaAsync(venta);
             await _ventas.AgregarAsync(venta);
             await _unidadDeTrabajo.GuardarCambiosAsync();
             return venta.Id;

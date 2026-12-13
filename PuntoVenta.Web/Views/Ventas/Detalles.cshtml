@@ -1,4 +1,4 @@
-@model VentaDetalleViewModel
+﻿@model VentaDetalleViewModel
 @{
     ViewData["Title"] = $"Venta {Model.Resumen.Id}";
 }
@@ -39,4 +39,5 @@
 
 <p class="text-end fw-bold fs-5">Total @Model.Resumen.Total.ToString("C2")</p>
 
+<a asp-controller="Facturas" asp-action="Ver" asp-route-ventaId="@Model.Resumen.Id" class="btn btn-primary">Ver factura</a>
 <a asp-action="Index" class="btn btn-secondary">Volver a ventas</a>
