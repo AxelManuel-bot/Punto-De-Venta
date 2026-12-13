@@ -12,17 +12,21 @@ public class ClienteViewModel
     [Display(Name = "Cédula / RNC")]
     [StringLength(20, ErrorMessage = "Máximo 20 caracteres.")]
     [RegularExpression(@"^[0-9\-]*$", ErrorMessage = "Use solo números y guiones.")]
+    [Required(ErrorMessage = "La cédula o RNC es obligatoria.")]
     public string? Documento { get; set; }
     [Display(Name = "Teléfono")]
     [StringLength(20, ErrorMessage = "Máximo 20 caracteres.")]
     [RegularExpression(@"^[0-9\-\+\(\) ]*$", ErrorMessage = "El teléfono no es válido.")]
+    [Required(ErrorMessage = "El teléfono es obligatorio.")]
     public string? Telefono { get; set; }
     [Display(Name = "Correo electrónico")]
     [EmailAddress(ErrorMessage = "El correo electrónico no es válido.")]
     [StringLength(120, ErrorMessage = "Máximo 120 caracteres.")]
+    [Required(ErrorMessage = "El correo electrónico es obligatorio.")]
     public string? Email { get; set; }
     [Display(Name = "Dirección")]
     [StringLength(250, ErrorMessage = "Máximo 250 caracteres.")]
+    [Required(ErrorMessage = "La dirección es obligatoria.")]
     public string? Direccion { get; set; }
 
 }
