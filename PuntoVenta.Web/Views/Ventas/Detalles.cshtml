@@ -40,4 +40,15 @@
 <p class="text-end fw-bold fs-5">Total @Model.Resumen.Total.ToString("C2")</p>
 
 <a asp-controller="Facturas" asp-action="Ver" asp-route-ventaId="@Model.Resumen.Id" class="btn btn-primary">Ver factura</a>
+@if (Model.Resumen.FacturaAnulada)
+{
+    <span class="badge text-bg-danger fs-6 align-middle mx-2">Venta anulada</span>
+}
+else if (Model.Resumen.FacturaNumero != null)
+{
+    <form asp-controller="Facturas" asp-action="Anular" method="post" class="d-inline" onsubmit="return confirm('¿Anular esta venta? Se devolverá el stock y la factura quedará anulada.');">
+        <input type="hidden" name="ventaId" value="@Model.Resumen.Id" />
+        <button type="submit" class="btn btn-outline-danger">Anular venta</button>
+    </form>
+}
 <a asp-action="Index" class="btn btn-secondary">Volver a ventas</a>
