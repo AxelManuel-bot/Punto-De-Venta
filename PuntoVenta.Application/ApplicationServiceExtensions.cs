@@ -17,6 +17,7 @@ public static class ApplicationServiceExtensions
         services.AddScoped<IVentaService, VentaService>();
         services.AddScoped<IClienteService, ClienteService>();
         services.AddScoped<IFacturaService, FacturaService>();
+        services.AddScoped<IReporteService, ReporteService>();
 
 
 

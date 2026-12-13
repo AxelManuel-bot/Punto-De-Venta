@@ -1,0 +1,78 @@
+﻿@model ReporteVentasViewModel
+@{
+    ViewData["Title"] = "Ventas por rango de fechas";
+}
+
+<partial name="_Mensajes" />
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>Ventas por rango de fechas</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">Volver a reportes</a>
+</div>
+
+<form method="get" asp-action="Ventas" class="row g-3 align-items-end mb-4">
+    <div class="col-md-3">
+        <label class="form-label" for="desde">Desde</label>
+        <input type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" id="desde" name="desde" value="@Model.Desde.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <label class="form-label" for="hasta">Hasta</label>
+        <input type="date" max="@DateTime.Today.ToString("yyyy-MM-dd")" id="hasta" name="hasta" value="@Model.Hasta.ToString("yyyy-MM-dd")" class="form-control" />
+    </div>
+    <div class="col-md-3">
+        <button type="submit" class="btn btn-primary">Generar reporte</button>
+    </div>
+</form>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <div class="text-muted small text-uppercase fw-semibold">Ventas vigentes</div>
+            <div class="fs-3 fw-bold">@Model.CantidadVentas</div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card"><div class="card-body">
+            <div class="text-muted small text-uppercase fw-semibold">Total vendido</div>
+            <div class="fs-3 fw-bold">@Model.TotalVendido.ToString("C2")</div>
+        </div></div>
+    </div>
+</div>
+
+@if (Model.Ventas.Count == 0)
+{
+    <p class="text-muted">No hay ventas en el rango seleccionado.</p>
+}
+else
+{
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th scope="col">Venta</th>
+                    <th scope="col">Fecha</th>
+                    <th scope="col">Cliente</th>
+                    <th scope="col">Factura</th>
+                    <th scope="col" class="text-end">Total</th>
+                    <th scope="col" class="text-end">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var v in Model.Ventas)
+                {
+                    <tr>
+                        <td>@v.Id</td>
+                        <td>@v.Fecha.ToString("dd/MM/yyyy HH:mm")</td>
+                        <td>@v.Cliente</td>
+                        <td>@(v.FacturaNumero ?? "—")</td>
+                        <td class="text-end">@v.Total.ToString("C2")</td>
+                        <td class="text-end">
+                            <a asp-controller="Ventas" asp-action="Detalles" asp-route-id="@v.Id" class="btn btn-sm btn-outline-secondary">Detalles</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+    <p class="text-muted small">Las ventas anuladas no se incluyen en este reporte.</p>
+}
