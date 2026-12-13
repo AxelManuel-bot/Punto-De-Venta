@@ -94,8 +94,8 @@ namespace PuntoVenta.Application.Services
 
             if (await _producto.ApareceEnVentasAsync(id))
                 throw new NegocioException(
-                    $"No se puede eliminar {p.Nombre} porque aparece como vendido y aparece en facturas." +
-                    "Puedo dejar su stock en cero.");
+                    $"No se puede eliminar '{p.Nombre}' porque aparece en ventas y facturas. " +
+                    "Puede dejar su stock en cero.");
 
 
             _producto.Eliminar(p);

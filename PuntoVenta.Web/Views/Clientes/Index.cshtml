@@ -1,5 +1,7 @@
 ﻿@model List<ClienteViewModel>
 @{ ViewData["Title"] = "Clientes"; }
+<partial name="_Mensajes" />
+
 <div class="d-flex justify-content-between align-items-center mb-3">
     <h2>Clientes</h2>
     <a asp-action="Create" class="btn btn-primary">Nuevo cliente</a>
